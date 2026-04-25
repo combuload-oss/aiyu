@@ -13054,7 +13054,8 @@ addcmd("debug", {}, function(args, speaker)
     notify("debug", tostring(opt), 1)
 end)
 
-if IsOnMobile then
+-- Показываем кнопку IY на любом устройстве с тач-экраном (включая эмуляторы)
+if UserInputService.TouchEnabled then
 	local QuickCapture = Instance.new("TextButton")
 	local UICorner = Instance.new("UICorner")
 	QuickCapture.Name = randomString()
@@ -13354,5 +13355,10 @@ task.spawn(function()
     Logo:Destroy()
     Credits:Destroy()
     IntroBackground:Destroy()
-    minimizeHolder()
+    -- На тач-устройствах оставляем UI открытым, иначе пользователь не найдёт его
+    if UserInputService.TouchEnabled then
+        maximizeHolder()
+    else
+        minimizeHolder()
+    end
 end)
