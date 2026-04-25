@@ -1,6 +1,6 @@
 if IY_LOADED and not _G.IY_DEBUG then
-	-- error("Infinite Yield is already running!", 0)
-	return
+	-- Сбрасываем флаг и перезапускаем, вместо тихого выхода
+	pcall(function() getgenv().IY_LOADED = false end)
 end
 
 pcall(function() getgenv().IY_LOADED = true end)
@@ -3383,7 +3383,9 @@ end
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	if gameProcessed then return end
 	if input.UserInputType ~= Enum.UserInputType.Keyboard then return end
-	local keyChar = string.char(input.KeyCode.Value):lower()
+	local keyValue = input.KeyCode.Value
+	if keyValue < 1 or keyValue > 127 then return end
+	local keyChar = string.char(keyValue):lower()
 	if (keyChar == prefix) then
 		RunService.RenderStepped:Wait()
 		Cmdbar:CaptureFocus()
